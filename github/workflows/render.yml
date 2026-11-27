@@ -1,0 +1,29 @@
+
+services:
+  - type: web
+    name: dolomite-management
+    runtime: python
+    plan: starter
+
+    buildCommand: python -m py_compile Management/app.py
+    startCommand: python Management/app.py
+
+    healthCheckPath: /
+
+    disk:
+      name: dolomite-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+
+    envVars:
+      - key: DOLOMITE_HOST
+        value: 0.0.0.0
+
+      - key: DOLOMITE_DB
+        value: /var/data/dolomite.sqlite3
+
+      - key: DOLOMITE_OWNER_USERNAME
+        sync: false
+
+      - key: DOLOMITE_OWNER_PASSWORD
+        sync: false
